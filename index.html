@@ -5,21 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>하재형 포트폴리오</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 캐릭터 사진 팝업 (gallery.html에서 쓰던 팝업 스타일 그대로) */
+    .gallery-grid img { cursor: pointer; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.is-open { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 600px;
+      width: 100%;
+    }
+    .modal-content img { width: 100%; max-height: 60vh; object-fit: contain; background: #111; }
+    .modal-text { padding: 20px; }
+    .modal-text h3 { margin-bottom: 8px; }
+    .modal-close {
+      position: fixed;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 40px;
+      cursor: pointer;
+      z-index: 101;
+    }
+  </style>
 </head>
 <body>
 
   <header class="header">
-    <div class="logo">
+    <a href="#home" class="logo">
       <span>Ha</span>
       <small>JaeHyoung</small>
-    </div>
+    </a>
 
     <nav class="nav">
-      <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
       <a href="#skills">SKILLS</a>
       <a href="#activities">ACTIVITIES</a>
-      <a href="#projects">PROJECTS</a>
       <a href="#gallery">GALLERY</a>
       <a href="#contact">CONTACT</a>
     </nav>
@@ -133,10 +167,10 @@
     <div class="section-inner">
       <h2>weptoon Character</h2>
       <div class="gallery-grid">
-        <img src="images/gallery1.png" alt="갤러리 이미지 1">
-        <img src="images/gallery2.png" alt="갤러리 이미지 2">
-        <img src="images/gallery3.png" alt="갤러리 이미지 3">
-        <img src="images/gallery4.png" alt="갤러리 이미지 4">
+        <img src="images/gallery1.png" alt="이서연" data-title="이서연" data-desc="졸업작품 '의념'의 메인 주인공.">
+        <img src="images/gallery2.png" alt="한서윤" data-title="한서윤" data-desc="졸업작품 '의념'의 메인 빌런.">
+        <img src="images/gallery3.png" alt="이지연" data-title="이지연" data-desc="이서연의 친언니.">
+        <img src="images/gallery4.png" alt="이한" data-title="이한" data-desc="이서연의 선배.">
       </div>
     </div>
   </section>
@@ -154,10 +188,53 @@
     </div>
   </section>
 
+  <div id="modal" class="modal" aria-hidden="true">
+    <button type="button" id="modalClose" class="modal-close">×</button>
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="">
+      <div class="modal-text">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <p>© 2026 Jae Hyoung Portfolio. All Rights Reserved.</p>
     <a href="#home">TOP</a>
   </footer>
+
+  <script>
+    const galleryImages = document.querySelectorAll(".gallery-grid img");
+    const modal = document.querySelector("#modal");
+    const modalClose = document.querySelector("#modalClose");
+    const modalImage = document.querySelector("#modalImage");
+    const modalTitle = document.querySelector("#modalTitle");
+    const modalDesc = document.querySelector("#modalDesc");
+
+    galleryImages.forEach(img => {
+      img.addEventListener("click", () => openModal(img));
+    });
+
+    function openModal(img) {
+      modalImage.src = img.src;
+      modalImage.alt = img.alt;
+      modalTitle.textContent = img.dataset.title || img.alt;
+      modalDesc.textContent = img.dataset.desc || "";
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      modalImage.src = "";
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  </script>
 
 </body>
 </html>
